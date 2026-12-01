@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "category": "syllabus",
+    "question": "What is the syllabus for Operating Systems Unit 3?",
+    "expected_keywords": ["deadlock", "banker", "memory", "paging"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 2,
+    "category": "syllabus",
+    "question": "What are the recommended textbooks for Operating Systems CS401PC?",
+    "expected_keywords": ["silberschatz", "tanenbaum", "operating system concepts"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 3,
+    "category": "syllabus",
+    "question": "What topics are covered in Operating Systems Unit 1?",
+    "expected_keywords": ["process", "pcb", "system calls", "inter-process communication"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 4,
+    "category": "syllabus",
+    "question": "What scheduling algorithms are studied in Operating Systems Unit 2?",
+    "expected_keywords": ["fcfs", "sjf", "round robin", "priority"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 5,
+    "category": "syllabus",
+    "question": "What topics are covered in Operating Systems Unit 4 regarding virtual memory?",
+    "expected_keywords": ["demand paging", "page replacement", "fifo", "lru", "thrashing"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 6,
+    "category": "syllabus",
+    "question": "What disk scheduling algorithms are part of Operating Systems Unit 5?",
+    "expected_keywords": ["fcfs", "sstf", "scan", "c-scan", "raid"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 7,
+    "category": "syllabus",
+    "question": "What is the course code and credits for Database Management Systems?",
+    "expected_keywords": ["cs402pc", "3"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 8,
+    "category": "syllabus",
+    "question": "What normal forms are studied in DBMS Unit 3?",
+    "expected_keywords": ["normal forms", "1nf", "2nf", "3nf", "bcnf"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 9,
+    "category": "syllabus",
+    "question": "What protocols are covered in Computer Networks Unit 4 Transport Layer?",
+    "expected_keywords": ["udp", "tcp", "3-way handshake", "congestion control"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 10,
+    "category": "syllabus",
+    "question": "What is the total credit requirement for graduation in B.Tech CSE?",
+    "expected_keywords": ["160", "credits"],
+    "expected_source": "UCE_KU_BTech_CSE_Syllabus.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 11,
+    "category": "regulations",
+    "question": "What is the minimum aggregate attendance required to appear for Semester End Examinations?",
+    "expected_keywords": ["75%", "attendance"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 12,
+    "category": "regulations",
+    "question": "What is the condonation range for attendance shortage and what is the fee?",
+    "expected_keywords": ["65%", "75%", "1,000", "medical"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 13,
+    "category": "regulations",
+    "question": "What happens if a student's attendance is below 65 percent?",
+    "expected_keywords": ["detained", "repeat", "shortage of attendance"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 14,
+    "category": "regulations",
+    "question": "What is the marks distribution between internal evaluation and semester end examination?",
+    "expected_keywords": ["30", "70", "100", "continuous internal evaluation"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 15,
+    "category": "regulations",
+    "question": "What is the passing minimum percentage required in the Semester End Examination and aggregate?",
+    "expected_keywords": ["35%", "25", "40%", "40 out of 100"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 16,
+    "category": "regulations",
+    "question": "How many credits are required for promotion from I Year to II Year B.Tech?",
+    "expected_keywords": ["20", "50%", "40"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 17,
+    "category": "regulations",
+    "question": "How many credits are required for promotion from II Year to III Year B.Tech?",
+    "expected_keywords": ["50", "84", "60%"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 18,
+    "category": "regulations",
+    "question": "How many credits are required for promotion from III Year to IV Year B.Tech?",
+    "expected_keywords": ["76", "126", "60%"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 19,
+    "category": "regulations",
+    "question": "What marks range corresponds to letter grade O (Outstanding) and grade points 10?",
+    "expected_keywords": ["90%", "100%", "o", "10"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 20,
+    "category": "regulations",
+    "question": "What is the maximum duration permitted to complete the B.Tech 4-year degree programme?",
+    "expected_keywords": ["8", "consecutive", "16 semesters"],
+    "expected_source": "UCE_KU_Academic_Regulations.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 21,
+    "category": "exams",
+    "question": "What is the examination fee for regular B.Tech students in Notification 20-11-2025?",
+    "expected_keywords": ["1200", "rs.1200"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 22,
+    "category": "exams",
+    "question": "What is the fee for backlog papers above two subjects in B.Tech notification?",
+    "expected_keywords": ["1100", "rs.1100"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 23,
+    "category": "exams",
+    "question": "What is the fee for backlog papers up to two subjects in B.Tech notification?",
+    "expected_keywords": ["600", "rs.600"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 24,
+    "category": "exams",
+    "question": "What is the examination fee for improvement per paper?",
+    "expected_keywords": ["300", "rs.300"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 25,
+    "category": "exams",
+    "question": "What is the last date for payment of exam fee without late fee for colleges?",
+    "expected_keywords": ["03-12-2025"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 26,
+    "category": "exams",
+    "question": "What is the last date for payment of exam fee with a late fee of Rs. 250/-?",
+    "expected_keywords": ["06-12-2025", "250"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 27,
+    "category": "exams",
+    "question": "What penalty will be levied on colleges for any deviation found according to the notification?",
+    "expected_keywords": ["20,000", "standing committee"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 28,
+    "category": "exams",
+    "question": "What is the late fee imposed to accord late permission after the due date?",
+    "expected_keywords": ["1,000", "rs.1,000"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 29,
+    "category": "exams",
+    "question": "What is the per-day penalty charged for delay in submission of Nominal Rolls?",
+    "expected_keywords": ["2, 000", "2000", "per day"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 30,
+    "category": "exams",
+    "question": "Which bank account number and IFSC code are specified for exam fee payment?",
+    "expected_keywords": ["52026910298", "sbin0020262", "state bank of india"],
+    "expected_source": "B.TECH (CBCS)- III, V&VII-sem  Notification 20-11-2025.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 31,
+    "category": "calendar",
+    "question": "When does the classwork commence for B.Tech odd semesters in academic calendar 2025-2026?",
+    "expected_keywords": ["01-07-2025", "instruction"],
+    "expected_source": "UCE_KU_Academic_Calendar_2025_2026.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 32,
+    "category": "calendar",
+    "question": "What are the scheduled dates for the First Internal Mid-Term Examinations in odd semesters?",
+    "expected_keywords": ["27-08-2025", "30-08-2025"],
+    "expected_source": "UCE_KU_Academic_Calendar_2025_2026.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 33,
+    "category": "calendar",
+    "question": "When is the Dussehra term vacation scheduled in the 2025-2026 academic calendar?",
+    "expected_keywords": ["06-10-2025", "11-10-2025"],
+    "expected_source": "UCE_KU_Academic_Calendar_2025_2026.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 34,
+    "category": "calendar",
+    "question": "What is the last day of instruction for odd semesters in academic calendar 2025-2026?",
+    "expected_keywords": ["31-10-2025"],
+    "expected_source": "UCE_KU_Academic_Calendar_2025_2026.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 35,
+    "category": "calendar",
+    "question": "When does classwork commence for even semesters in academic year 2025-2026?",
+    "expected_keywords": ["15-12-2025"],
+    "expected_source": "UCE_KU_Academic_Calendar_2025_2026.pdf",
+    "is_out_of_scope": false
+  },
+  {
+    "id": 36,
+    "category": "general",
+    "question": "Who won the ICC Men's Cricket World Cup in 2023?",
+    "expected_keywords": ["couldn't find"],
+    "expected_source": "NONE",
+    "is_out_of_scope": true
+  },
+  {
+    "id": 37,
+    "category": "general",
+    "question": "What is the tuition fee for Harvard Law School LLM degree?",
+    "expected_keywords": ["couldn't find"],
+    "expected_source": "NONE",
+    "is_out_of_scope": true
+  },
+  {
+    "id": 38,
+    "category": "general",
+    "question": "How do you prepare authentic Italian pizza dough at home?",
+    "expected_keywords": ["couldn't find"],
+    "expected_source": "NONE",
+    "is_out_of_scope": true
+  },
+  {
+    "id": 39,
+    "category": "general",
+    "question": "What are the speed limit regulations for driving on highways in California?",
+    "expected_keywords": ["couldn't find"],
+    "expected_source": "NONE",
+    "is_out_of_scope": true
+  },
+  {
+    "id": 40,
+    "category": "general",
+    "question": "What is the MBBS Anatomy syllabus for All India Institute of Medical Sciences Delhi?",
+    "expected_keywords": ["couldn't find"],
+    "expected_source": "NONE",
+    "is_out_of_scope": true
+  }
+]

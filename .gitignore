@@ -1,0 +1,38 @@
+# Environment variables
+.env
+.env.local
+.env.*
+!.env.example
+
+# Vector database & Persistent store
+chroma_db/
+*.db
+*.sqlite3
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# User feedback logs & archives
+user_feedback.json
+*.log
+*.zip

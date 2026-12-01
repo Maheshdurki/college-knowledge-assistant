@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ESUT Student Assistant | Dr. Manmohan Singh Earth Sciences University</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar (ChatGPT / Claude Style) -->
+    <aside id="sidebar" class="sidebar" aria-label="University Navigation">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">🎓</div>
+          <div class="brand-text">
+            <h1>ESUT Assistant</h1>
+            <p class="brand-org">Dr. Manmohan Singh Earth Sciences University</p>
+            <p class="brand-sub">(formerly UCE Kakatiya University)</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close sidebar" title="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button id="newChatBtn" class="new-chat-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>New Chat</span>
+      </button>
+
+      <div class="sidebar-scroll">
+        <div class="sidebar-section">
+          <label for="topicFilter" class="sidebar-section-title">Topic Filter</label>
+          <div class="select-wrapper">
+            <select id="topicFilter" class="topic-select" aria-label="Filter by Topic">
+              <option value="">All Topics</option>
+              <option value="syllabus">📚 Syllabus</option>
+              <option value="exams">📋 Exam Schedules & Fees</option>
+              <option value="calendar">🗓️ Academic Calendar</option>
+              <option value="regulations">📜 Regulations & Rules</option>
+              <option value="faculty">👨‍🏫 Faculty Directory</option>
+              <option value="placements">🎓 Placements & Visits</option>
+              <option value="facilities">🏆 Hostels & Facilities</option>
+              <option value="general">🏛️ About University</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">University Portals</div>
+          <nav class="portal-links">
+            <a href="https://dresut.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-link-item">
+              <span>🌐</span>
+              <span>ESUT Official Website</span>
+            </a>
+            <a href="https://kakatiya.ac.in/" target="_blank" rel="noopener noreferrer" class="quick-link-item">
+              <span>🏛️</span>
+              <span>Kakatiya University</span>
+            </a>
+            <a href="https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=909751" target="_blank" rel="noopener noreferrer" class="quick-link-item">
+              <span>💳</span>
+              <span>SBI Online Fee Payment</span>
+            </a>
+            <a href="http://103.238.240.2/ecap/default.aspx" target="_blank" rel="noopener noreferrer" class="quick-link-item">
+              <span>💻</span>
+              <span>CMS Examination Portal</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Campus Contact</div>
+          <div class="contact-card">
+            <p>📍 M.E. Complex, Bhadradri Kothagudem, Telangana 507118</p>
+            <p>📞 +91 85003 78530 / 31</p>
+            <p>✉️ <a href="mailto:registrardrmsesut@gmail.com">registrardrmsesut@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-area">
+      <!-- Responsive Mobile / Compact Top Bar -->
+      <header class="mobile-topbar">
+        <button id="openSidebarBtn" class="icon-btn" aria-label="Open menu" title="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="mobile-topbar-title">🎓 ESUT Student Assistant</div>
+        <button id="mobileNewChatBtn" class="icon-btn" aria-label="New chat" title="New Chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Scrollable Messages Viewport -->
+      <div id="chatScrollContainer" class="chat-scroll-container">
+        <div class="chat-content">
+          <!-- Hero Card -->
+          <section class="hero-card" aria-label="University Banner">
+            <div class="hero-title">
+              <span aria-hidden="true">🎓</span>
+              <span>Dr. Manmohan Singh Earth Sciences University (ESUT)</span>
+            </div>
+            <p class="hero-subtitle">
+              Official AI Student Assistant for B.Tech, B.Sc &amp; M.Sc programs.
+              Grounded strictly on university notifications, academic regulations, syllabus, and examination schedules.
+            </p>
+          </section>
+
+          <!-- Chat Thread -->
+          <div id="messagesList" class="messages-list" role="log" aria-live="polite"></div>
+
+          <!-- Bottom Anchor for Auto-Scroll -->
+          <div id="bottomAnchor" class="bottom-anchor"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Chat Input -->
+      <footer class="composer-wrapper">
+        <div class="composer-container">
+          <form id="chatForm" class="chat-form">
+            <textarea
+              id="questionInput"
+              class="chat-input"
+              rows="1"
+              placeholder="Ask any question regarding ESUT (e.g. syllabus, exams, fee, faculty, placements)..."
+              aria-label="Ask a question"
+              maxlength="1000"
+            ></textarea>
+            <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+          <p class="composer-note">Press <strong>Enter</strong> to send &bull; <strong>Shift + Enter</strong> for new line</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
