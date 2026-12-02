@@ -12,7 +12,7 @@
     `• 📜 **Academic Regulations** (Attendance rules, Condonation, Pass Marks, Grading)\n` +
     `• 🎓 **Placements & Industrial Visits** (Recruiters, Placement Cell, Training)\n` +
     `• 👨‍🏫 **Faculty Directory** across all departments\n` +
-    `• 🏆 **Campus Facilities** (Boys & Girls Hostels, Sports, Library, CMS Portal)\n\n` +
+    `• 🏆 **Campus Facilities** (Boys & Girls Hostels, Sports, Library)\n\n` +
     `*How can I assist you today?*`;
 
   // DOM Elements
@@ -174,14 +174,25 @@
     });
   }
 
+  function stripSourceReferences(text) {
+    if (!text) return "";
+    let cleaned = String(text);
+    // Remove inline citation tags like (Source: file.pdf, Page 2) or [Source: ...]
+    cleaned = cleaned.replace(/\s*\(Sources?:\s*[^)]+\)/gi, "");
+    cleaned = cleaned.replace(/\s*\[Sources?:\s*[^\]]+\]/gi, "");
+    // Remove boilerplate "This answer is fetched from..." lines
+    cleaned = cleaned.replace(/^\s*(?:This answer (?:is|was) fetched from|Fetched from|Source documents?:).*$/gim, "");
+    // Remove trailing "Sources:" heading and bulleted/numbered citation list if present
+    cleaned = cleaned.replace(/\n{1,2}\*{0,2}Sources?:?\*{0,2}\s*\n(?:[\s•*-]+.*\n?)*$/i, "");
+    return cleaned.replace(/\n{3,}/g, "\n\n").trim();
+  }
+
   // ── Append Messages to Chat Thread ──
   function createMessageRow({
     role,
     content,
     question = "",
     latencyMs = null,
-    sources = [],
-    gatedByThreshold = false,
     isGreeting = false,
   }) {
     const row = document.createElement("div");
@@ -190,7 +201,15 @@
     const avatar = document.createElement("div");
     avatar.className = "avatar";
     avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = role === "assistant" ? "🎓" : "👤";
+    if (role === "assistant") {
+      const logoImg = document.createElement("img");
+      logoImg.src = "/assets/university_logo.png";
+      logoImg.alt = "";
+      logoImg.className = "avatar-logo-img";
+      avatar.appendChild(logoImg);
+    } else {
+      avatar.textContent = "👤";
+    }
 
     const bubbleWrap = document.createElement("div");
     bubbleWrap.className = "bubble-wrap";
@@ -199,7 +218,8 @@
     bubble.className = "bubble";
 
     if (role === "assistant") {
-      bubble.innerHTML = renderMarkdown(content);
+      const displayContent = isGreeting ? content : stripSourceReferences(content);
+      bubble.innerHTML = renderMarkdown(displayContent || content);
     } else {
       bubble.textContent = content;
     }
@@ -234,41 +254,6 @@
         topicsRow.appendChild(btn);
       }
       bubbleWrap.appendChild(topicsRow);
-    }
-
-    // Source Citations (Document Filenames & Page References)
-    if (role === "assistant" && !isGreeting && !gatedByThreshold && Array.isArray(sources) && sources.length > 0) {
-      const seen = new Set();
-      const uniqueSources = [];
-      for (const s of sources) {
-        const name = s.source || "Official Document";
-        const page = s.page ?? 1;
-        const key = `${name}#${page}`;
-        if (!seen.has(key)) {
-          seen.add(key);
-          uniqueSources.push({ name, page });
-        }
-        if (uniqueSources.length >= 4) break;
-      }
-
-      if (uniqueSources.length > 0) {
-        const sourcesRow = document.createElement("div");
-        sourcesRow.className = "sources-row";
-        sourcesRow.setAttribute("aria-label", "Source documents");
-
-        const label = document.createElement("span");
-        label.className = "sources-label";
-        label.textContent = "Sources:";
-        sourcesRow.appendChild(label);
-
-        for (const item of uniqueSources) {
-          const pill = document.createElement("span");
-          pill.className = "source-pill";
-          pill.textContent = `📄 ${item.name} (p. ${item.page})`;
-          sourcesRow.appendChild(pill);
-        }
-        bubbleWrap.appendChild(sourcesRow);
-      }
     }
 
     // Feedback & Copy Controls on Assistant Answers (skip initial greeting)
@@ -469,8 +454,6 @@
         content: data.answer || "I couldn't find this in the available documents.",
         question,
         latencyMs: latency,
-        sources: Array.isArray(data.sources) ? data.sources : [],
-        gatedByThreshold: Boolean(data.gated_by_threshold),
       });
     } catch (err) {
       typingRow.remove();

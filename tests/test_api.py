@@ -209,6 +209,12 @@ def test_frontend_routes(client):
     res_bg = client.get("/assets/college_bg.jpg")
     assert res_bg.status_code == 200
 
+    res_logo = client.get("/assets/university_logo.png")
+    assert res_logo.status_code == 200
+    assert "CMS Examination Portal" not in res_index.text
+    assert "/assets/university_logo.png" in res_index.text
+    assert "sources-row" not in res_js.text
+
 
 def test_health_returns_503_when_collection_empty(client, monkeypatch):
     class EmptyCollection:
