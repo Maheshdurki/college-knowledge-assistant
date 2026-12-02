@@ -180,11 +180,27 @@
     // Remove inline citation tags like (Source: file.pdf, Page 2) or [Source: ...]
     cleaned = cleaned.replace(/\s*\(Sources?:\s*[^)]+\)/gi, "");
     cleaned = cleaned.replace(/\s*\[Sources?:\s*[^\]]+\]/gi, "");
-    // Remove boilerplate "This answer is fetched from..." lines
-    cleaned = cleaned.replace(/^\s*(?:This answer (?:is|was) fetched from|Fetched from|Source documents?:).*$/gim, "");
+    // Remove standalone "This answer is fetched from..." or "Source: filename.pdf..." lines
+    cleaned = cleaned.replace(/^\s*(?:This answer (?:is|was) fetched from|Fetched from|Source documents?:|\*{0,2}Sources?:\*{0,2}\s*`?[^`\n]+\.pdf[^\n]*).*$/gim, "");
     // Remove trailing "Sources:" heading and bulleted/numbered citation list if present
-    cleaned = cleaned.replace(/\n{1,2}\*{0,2}Sources?:?\*{0,2}\s*\n(?:[\s•*-]+.*\n?)*$/i, "");
+    cleaned = cleaned.replace(/\n{1,2}\*{0,2}Sources?:?\*{0,2}\s*\n(?:[\s•*\-\d.]+.*\n?)*$/i, "");
     return cleaned.replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function createAvatar(role) {
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    if (role === "assistant") {
+      const logoImg = document.createElement("img");
+      logoImg.src = "/assets/university_logo.png?v=20261202";
+      logoImg.alt = "";
+      logoImg.className = "avatar-logo-img";
+      avatar.appendChild(logoImg);
+    } else {
+      avatar.textContent = "👤";
+    }
+    return avatar;
   }
 
   // ── Append Messages to Chat Thread ──
@@ -198,18 +214,7 @@
     const row = document.createElement("div");
     row.className = `message-row ${role}`;
 
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.setAttribute("aria-hidden", "true");
-    if (role === "assistant") {
-      const logoImg = document.createElement("img");
-      logoImg.src = "/assets/university_logo.png";
-      logoImg.alt = "";
-      logoImg.className = "avatar-logo-img";
-      avatar.appendChild(logoImg);
-    } else {
-      avatar.textContent = "👤";
-    }
+    const avatar = createAvatar(role);
 
     const bubbleWrap = document.createElement("div");
     bubbleWrap.className = "bubble-wrap";
@@ -336,10 +341,7 @@
     row.className = "message-row assistant";
     row.id = "typingRow";
 
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = "🎓";
+    const avatar = createAvatar("assistant");
 
     const bubbleWrap = document.createElement("div");
     bubbleWrap.className = "bubble-wrap";
